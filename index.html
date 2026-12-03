@@ -3,264 +3,321 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tedra – Instrumentação e Calibração</title>
-<meta name="description" content="Tedra: treinamentos e consultoria em Instrumentação Industrial e Calibração de Sistemas de Medição, com o professor Moacir.">
+<title>Tedra – Treinamentos e consultoria em instrumentação e calibração</title>
+<meta name="description" content="Treinamentos e consultoria em Instrumentação Industrial e Calibração de Sistemas de Medição, na sua planta, com o professor Moacir: 36 anos no SENAI Campinas e mais de 4.000 profissionais formados.">
+<meta name="theme-color" content="#172732">
+<meta property="og:title" content="Tedra – Treinamentos e consultoria">
+<meta property="og:description" content="Instrumentação industrial e calibração ensinadas por quem viveu a indústria e a sala de aula.">
+<meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: técnico, sóbrio e confiável, como um bom laudo de calibração; fala com gestor de manutenção.
-   IDEA: o painel de instrumentos de uma sala de controle: mostradores, escalas e malhas de controle.
-   PICTURE: um manômetro grande em SVG, ponteiro na faixa de trabalho, ligado a uma malha de instrumentos (PT, TIC, válvula).
-   COLOUR and TYPE: paleta do manual da Tedra: azul petróleo #172732 dominante, verde menta #90d7b8 como acento, quase preto #110f1d,
-   cinza #d5d7d4 e branco; títulos em slab (Enra Slab no manual; Roboto Slab como substituta web), Inter para texto corrido.
-   LAYOUT: faixas de largura total, menu fixo, cartões em grade que viram coluna no celular, rodapé completo. */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e161d);--soft:light-dark(#eceeeb,#15222b);--ink:light-dark(#110f1d,#e9eeec);
---mut:light-dark(#4a565c,#a9b6b5);--blue:#172732;--blue2:light-dark(#1f6b55,#90d7b8);
---red:#90d7b8;--line:light-dark(#d5d7d4,#25343d);--card:light-dark(#ffffff,#172732)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Tedra: o símbolo da marca vira um instrumento.
+   Cores do manual: petróleo #172732, menta #90d7b8, noite #110f1d, névoa #d5d7d4, branco.
+   Tipos: Bitter (slab próxima da Enra Slab do manual) para títulos; IBM Plex Sans para texto. */
+:root{
+--petroleo:#172732;--petroleo-2:#1e3442;--menta:#90d7b8;--menta-escura:#1d6450;
+--noite:#110f1d;--nevoa:#d5d7d4;--nevoa-clara:#e6e8e5;--branco:#fff;
+--tinta:#14212a;--suave:#46545b;--linha:#b9bdb8;
+--slab:"Enra Slab",Bitter,Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;
+--gut:max(5vw,20px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Enra Slab","Roboto Slab",Georgia,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
-h1{font-size:clamp(34px,5vw,52px);font-weight:800}
-h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
-h3{font-size:20px;font-weight:700}
-p{margin:0 0 1em;max-width:68ch}
-a{color:var(--blue2)}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--branco);color:var(--tinta);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--slab);font-weight:600;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,5.6vw,72px);line-height:1.04}
+h2{font-size:clamp(30px,3.6vw,46px)}
+h3{font-size:21px}
+p{margin:0 0 1em;max-width:64ch}
+a{color:var(--menta-escura);text-underline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
-.soft{background:var(--soft)}
-.dark{background:var(--blue);color:#fff}.dark p{color:#d5d7d4}.dark a{color:#fff}
-.lead{font-size:18px;color:var(--mut)}
-.dark .lead{color:#d5d7d4}
-.todo{display:inline-block;background:#fff4c2;color:#5a4300;border:1px dashed #c9a400;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:600}
+.lead{font-size:19px;color:var(--suave);max-width:52ch}
+.todo{display:inline-block;background:#fff4c2;color:#5a4300;border:1px dashed #c9a400;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:600;line-height:1.5}
+:focus-visible{outline:3px solid var(--menta);outline-offset:3px;border-radius:4px}
+
 /* menu */
-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 24px "Roboto Slab",serif}
-.logo img{height:40px;width:auto;display:block}
-.logo .dk{display:none}
-:root[data-theme=dark] .logo .lt{display:none}:root[data-theme=dark] .logo .dk{display:block}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .lt{display:none}:root:not([data-theme=light]) .logo .dk{display:block}}
-.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
-.nav ul a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
-.nav ul a:hover,.nav ul a:focus-visible{background:var(--soft)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;background:var(--red);color:#110f1d!important;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
-.btn.ghost{background:transparent;border:2px solid currentColor;color:inherit!important}
-.hero .btn.ghost{color:#fff!important}
-.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:var(--petroleo);color:var(--branco)}
+.nav{display:flex;align-items:center;gap:20px;padding:14px var(--gut);max-width:1340px;margin:0 auto;flex-wrap:wrap}
+.logo img{height:30px;width:auto;display:block}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{display:block;padding:8px 12px;color:#cfd8d6;text-decoration:none;font-size:15px;font-weight:500;border-radius:6px}
+.nav ul a:hover{color:var(--branco);background:var(--petroleo-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--menta);color:var(--noite);font:600 16px var(--sans);text-decoration:none;border:0;cursor:pointer;transition:background .15s}
+.btn:hover{background:#a9e3ca}
+.btn.linha{background:transparent;color:var(--branco);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn.linha:hover{box-shadow:inset 0 0 0 1.5px var(--menta);color:var(--menta)}
+.btn svg{width:20px;height:20px}
+.nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 #menu-btn{display:none}
-/* hero */
-.hero{background:var(--blue);color:#fff;padding:clamp(40px,6vw,80px) max(5vw,16px)}
-.hero .top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p{color:#d5d7d4;font-size:18px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.fig{position:relative;aspect-ratio:1/0.82}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(144,215,184,.35);margin-top:clamp(32px,5vw,56px);border-radius:12px;overflow:hidden}
-.stats div{background:var(--blue);padding:18px 20px}
-.stats b{display:block;font:800 clamp(24px,2.8vw,34px) "Enra Slab","Roboto Slab",serif;color:#90d7b8;white-space:nowrap}
-.stats span{font-size:14px;color:#d5d7d4}
-/* sobre */
-.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
-.photo{aspect-ratio:4/5;border-radius:14px;background:repeating-linear-gradient(135deg,var(--soft) 0 14px,var(--card) 14px 28px);border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:20px}
-.tl{list-style:none;margin:24px 0 0;padding:0;border-left:3px solid var(--line)}
-.tl li{position:relative;padding:0 0 18px 22px}
-.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--blue2)}
-.tl time{display:block;font-weight:600;color:var(--blue2);font-size:14px;white-space:nowrap}
-.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
-/* cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
-.card svg{width:44px;height:44px;margin-bottom:12px;color:var(--blue2)}
-.card p{color:var(--mut);margin:0 0 10px;font-size:15.5px}
-.dark .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
-.dark .card svg{color:#90d7b8}.dark .card p{color:#d5d7d4}
-.sect{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px}
-.sect div{border-radius:14px;padding:22px;background:var(--card);border:1px solid var(--line)}
-.sect b{font:700 19px "Enra Slab","Roboto Slab",serif;display:block;margin-bottom:6px}
-.sect span{color:var(--mut);font-size:15px}
-/* referências */
-.refs{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 32px}
-.refs li{padding:16px 0;border-top:1px solid var(--line)}
-.refs b{display:block}.refs span{color:var(--mut);font-size:15px}
+
+/* hero: o símbolo da Tedra como mostrador */
+.hero{position:relative;background:var(--petroleo);color:var(--branco);overflow:hidden;
+  padding:clamp(56px,9vw,128px) var(--gut) clamp(64px,9vw,120px)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{max-width:13ch}
+.hero .sub{font:500 clamp(20px,2vw,26px)/1.3 var(--slab);color:var(--menta);margin:22px 0 0;max-width:30ch}
+.hero .txt{color:#c4cfcd;font-size:18px;margin:24px 0 0;max-width:46ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.mostrador{position:absolute;z-index:0;top:50%;right:-40px;width:min(60vw,780px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none}
+.mostrador svg{width:100%;height:100%;display:block;overflow:visible}
+
+/* professor */
+.band{padding:clamp(64px,8vw,112px) var(--gut)}
+.nevoa{background:var(--nevoa)}
+.prof{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start}
+.photo{aspect-ratio:4/5;border-radius:4px 4px 4px 120px;background:var(--nevoa-clara);display:grid;place-items:center;text-align:center;padding:20px;overflow:hidden}
+.prof h2{margin-bottom:24px}
+.prof .lead{color:var(--tinta);font:500 22px/1.4 var(--slab);max-width:34ch;margin-bottom:24px}
+.links{display:flex;gap:20px;flex-wrap:wrap;margin-top:8px;font-weight:600}
+
+/* régua de carreira */
+.regua{margin-top:clamp(48px,6vw,80px)}
+.regua h3{font-size:18px;margin-bottom:20px}
+.regua ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.regua li{--l:calc((var(--a) - 1981) / 45 * 100%);--w:calc((var(--b) - var(--a)) / 45 * 100%);position:relative;padding-top:24px}
+.regua li .t{position:absolute;top:0;left:var(--l);white-space:nowrap;font-size:15px}
+.regua li.fim .t{left:auto;right:calc(100% - var(--l) - var(--w))}
+.regua li time{font-weight:600;color:var(--menta-escura);margin-right:8px}
+.regua .barra{display:block;margin-left:var(--l);width:max(var(--w),10px);height:10px;border-radius:5px;background:var(--petroleo)}
+.regua li.tedra .barra{background:var(--menta-escura)}
+.regua li.ponto .barra{width:10px}
+.eixo{position:relative;height:34px;margin-top:20px;border-top:1.5px solid var(--petroleo);
+  background:repeating-linear-gradient(90deg,var(--petroleo) 0 1px,transparent 1px calc(100% / 45)) top/100% 6px no-repeat}
+.eixo span{position:absolute;top:10px;transform:translateX(-50%);font-size:13px;color:var(--suave);font-variant-numeric:tabular-nums}
+.eixo span::before{content:"";position:absolute;left:50%;top:-10px;width:1.5px;height:10px;background:var(--petroleo)}
+
+/* treinamentos */
+.treino{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px)}
+.treino .cab{position:sticky;top:110px;align-self:start}
+.treino h2{margin-bottom:20px}
+.passos{list-style:none;counter-reset:p;margin:32px 0 0;padding:0;display:grid;gap:18px}
+.passos li{counter-increment:p;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:baseline;font-size:16px;color:var(--suave)}
+.passos li::before{content:counter(p);font:600 22px var(--slab);color:var(--menta-escura)}
+.passos b{color:var(--tinta);display:block;font-weight:600}
+.lista{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--petroleo)}
+.lista li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--linha)}
+.lista h3{font-size:22px}
+.lista p{margin:0;color:var(--suave);font-size:16px}
+.nota{margin-top:20px}
+
+/* consultoria */
+.escura{background:var(--petroleo);color:var(--branco)}
+.escura .lead{color:#c4cfcd}
+.consult-top{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,56px)}
+.consult-top .lead{margin:0}
+.escura .lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px);border:0}
+.escura .lista li{grid-template-columns:1fr;gap:8px;border-bottom:0;border-top:1px solid rgba(144,215,184,.35)}
+.escura .lista p{color:#c4cfcd}
+
+/* onde atuamos */
+.setores{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:28px 0 0}
+.setores li{font:500 17px var(--slab);padding:8px 18px;border-radius:999px;background:var(--branco)}
+.refs{width:100%;border-collapse:collapse;margin-top:clamp(36px,5vw,56px);font-size:16px}
+.refs caption{text-align:left;font:600 18px var(--slab);margin-bottom:12px}
+.refs th{text-align:left;font-size:14px;font-weight:600;color:var(--suave);padding:0 16px 10px 0;border-bottom:1.5px solid var(--petroleo)}
+.refs td{padding:16px 16px 16px 0;border-bottom:1px solid var(--linha);vertical-align:top}
+.refs td:first-child{font-weight:600;width:32%}
+.refs td:first-child small{display:block;font-weight:400;color:var(--suave);font-size:14px}
+.refs td:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--suave);padding-right:0}
+
 /* contato */
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
-.info dt{font-weight:600;font-size:14px;color:var(--mut);margin-top:14px}
-.info dd{margin:0;font-size:18px}
-form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.contato{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
+.contato h2{margin-bottom:20px;max-width:15ch}
+.canais{display:grid;gap:18px;margin:32px 0 0}
+.canais div{display:grid;gap:2px}
+.canais dt{font-size:14px;color:var(--suave)}
+.canais dd{margin:0;font:500 20px var(--slab)}
+.canais a{color:var(--tinta)}
+.zap{margin-top:28px}
+.zap.btn{background:var(--petroleo);color:var(--branco)}
+.zap.btn:hover{background:var(--petroleo-2)}
+form{display:grid;gap:16px;background:var(--nevoa-clara);border-radius:4px 4px 4px 48px;padding:clamp(24px,3vw,36px)}
 label{font-weight:600;font-size:14px;display:grid;gap:6px}
-input,textarea,select{font:16px Inter,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
-textarea{min-height:120px;resize:vertical}
-#ok{display:none;padding:12px;border-radius:10px;background:var(--soft);font-size:15px}
-footer{background:#110f1d;color:#d5d7d4;padding:40px max(5vw,16px);font-size:14px}
-footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
-footer a{color:#90d7b8}
-footer img{height:44px;width:auto;display:block;margin-bottom:12px}
-@media(prefers-reduced-motion:no-preference){#needle{animation:sw 2.6s ease-out both;transform-origin:200px 190px}
-@keyframes sw{from{transform:rotate(-120deg)}to{transform:rotate(0)}}}
-@media(max-width:900px){
-#menu-btn{display:inline-flex;align-items:center;margin-left:auto;background:var(--soft);color:var(--ink);border:0;border-radius:8px;min-height:44px;padding:0 14px;font:600 15px Inter,sans-serif}
-.nav ul{display:none;width:100%;flex-direction:column;margin:0}.nav.open ul{display:flex}
-.nav .btn.top{display:none}
-.hero .top,.two,.contact{grid-template-columns:minmax(0,1fr)}
-.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-.photo{max-width:340px}}
+input,textarea,select{font:16px var(--sans);padding:12px 14px;border-radius:6px;border:1px solid var(--linha);background:var(--branco);color:var(--tinta);min-height:48px;width:100%}
+input:focus,textarea:focus,select:focus{border-color:var(--menta-escura)}
+textarea{min-height:130px;resize:vertical}
+form .btn{justify-self:start}
+#ok:empty{display:none}
+#ok{padding:12px 14px;border-radius:6px;background:var(--branco);font-size:15px;border-left:4px solid var(--menta-escura)}
+
+footer{background:var(--noite);color:#c4cfcd;padding:56px var(--gut) 40px;font-size:15px}
+footer .wrap{display:flex;gap:32px;justify-content:space-between;align-items:end;flex-wrap:wrap}
+footer img{height:40px;width:auto;display:block;margin-bottom:16px}
+footer a{color:var(--menta)}
+footer p{margin:0}
+
+/* movimento: um único momento, o ponteiro do símbolo indo até a faixa de trabalho */
+@media (prefers-reduced-motion:no-preference){
+  #ponteiro{animation:gira 2.4s cubic-bezier(.2,.7,.2,1) .3s both}
+  @keyframes gira{from{transform:rotate(80deg)}to{transform:rotate(0)}}
+}
+
+@media (max-width:960px){
+  #menu-btn{display:inline-flex;align-items:center;margin-left:auto;background:var(--petroleo-2);color:var(--branco);border:0;border-radius:999px;min-height:44px;padding:0 18px;font:600 15px var(--sans);cursor:pointer}
+  .nav ul{display:none;width:100%;flex-direction:column;margin:0;padding-bottom:8px}
+  .nav.open ul{display:flex}
+  .nav ul a{padding:12px 4px;font-size:17px}
+  .nav .btn{display:none}
+  .prof,.treino,.contato{grid-template-columns:minmax(0,1fr)}
+  .treino .cab{position:static}
+  .photo{max-width:360px}
+  .mostrador{width:110vw;right:-55vw;opacity:.55}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .mostrador{top:auto;bottom:-30vw;transform:none;width:120vw;right:-60vw;opacity:.7}
+  footer br{display:none}
+  .lista li{grid-template-columns:1fr;gap:6px}
+  .escura .lista{grid-template-columns:1fr}
+  .regua li{padding:0}
+  .regua li .t{position:static;white-space:normal;display:block}
+  .regua li time{display:block}
+  .regua .barra,.eixo{display:none}
+  .regua ol{gap:16px;border-left:2px solid var(--petroleo);padding-left:18px}
+  .refs thead{display:none}
+  .refs tr{display:grid;padding:14px 0;border-bottom:1px solid var(--linha)}
+  .refs td{padding:0;border:0;width:auto!important}
+  .refs td:first-child{margin-bottom:4px}
+}
 </style>
 </head>
 <body>
 <header>
 <nav class="nav" id="nav" aria-label="Principal">
-  <a class="logo" href="#inicio">
-    <img class="lt" src="logo.svg" alt="Tedra Treinamentos &amp; Consultoria" width="171" height="32">
-    <img class="dk" src="logo-branco.svg" alt="" width="171" height="32">
-  </a>
-  <button id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
-  <ul>
-    <li><a href="#sobre">O professor</a></li>
+  <a class="logo" href="#inicio"><img src="logo-branco.svg" alt="Tedra Treinamentos &amp; Consultoria" width="171" height="32"></a>
+  <button id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul id="menu">
+    <li><a href="#professor">O professor</a></li>
     <li><a href="#treinamentos">Treinamentos</a></li>
     <li><a href="#consultoria">Consultoria</a></li>
-    <li><a href="#setores">Setores</a></li>
-    <li><a href="#referencias">Referências</a></li>
+    <li><a href="#atuacao">Onde atuamos</a></li>
     <li><a href="#contato">Contato</a></li>
   </ul>
-  <a class="btn top" href="#contato">Solicitar proposta</a>
+  <a class="btn" href="#contato">Pedir uma proposta</a>
 </nav>
 </header>
 
 <main>
 <section class="hero" id="inicio">
-  <div class="wrap top">
-    <div>
-      <h1>Instrumentação industrial e calibração ensinadas por quem formou mais de 4.000 profissionais</h1>
-      <p>A Tedra leva para dentro da sua indústria treinamentos e consultoria em Instrumentação Industrial e Calibração de Sistemas de Medição, com a experiência de 36 anos do professor Moacir como docente do Curso Técnico de Instrumentação do SENAI Campinas.</p>
-      <div class="cta">
-        <a class="btn" href="#contato">Solicitar proposta</a>
-        <a class="btn ghost" href="#treinamentos">Conhecer os treinamentos</a>
+  <div class="mostrador" aria-hidden="true">
+    <!-- símbolo da Tedra desenhado como mostrador: meio anel, meio disco, arco externo com escala e o ponto como ponteiro -->
+    <svg viewBox="-300 -300 600 600">
+      <g id="escala" stroke="#90d7b8" stroke-linecap="round"></g>
+      <path d="M0 -182 A182 182 0 0 0 0 182 L0 111 A111 111 0 0 1 0 -111 Z" fill="#20394a"/>
+      <path d="M0 -111 A111 111 0 0 1 0 111 Z" fill="#20394a"/>
+      <path d="M0 -219 A219 219 0 0 1 0 219" fill="none" stroke="#20394a" stroke-width="74"/>
+      <g id="ponteiro"><circle cx="215" cy="0" r="76" fill="#172732"/><circle cx="215" cy="0" r="62" fill="#90d7b8"/></g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <h1>Evolução técnica começa com quem ensina e com quem vive a indústria.</h1>
+    <p class="sub">Treinamentos e consultoria em instrumentação industrial e calibração, dentro da sua planta.</p>
+    <p class="txt">O professor Moacir passou 36 anos formando técnicos de instrumentação no SENAI Campinas, mais de 4.000 profissionais. Hoje leva essa experiência direto para a sua equipe.</p>
+    <div class="cta">
+      <a class="btn" href="#contato">Pedir uma proposta</a>
+      <a class="btn linha" href="#treinamentos">Ver os treinamentos</a>
+    </div>
+  </div>
+</section>
+
+<section class="band nevoa" id="professor">
+  <div class="wrap">
+    <div class="prof">
+      <div class="photo"><span class="todo">Foto do professor Moacir</span></div>
+      <div>
+        <h2>O professor Moacir</h2>
+        <p class="lead">Começou como técnico de instrumentação numa mineradora. Depois, foram 36 anos dentro de sala de aula.</p>
+        <p>Por mais de três décadas foi professor e coordenador do Curso Técnico de Instrumentação do SENAI Campinas, onde ajudou a formar mais de 4.000 profissionais que hoje trabalham em indústrias de todo o país. Também ensinou Instrumentação nos cursos de Engenharia de Controle e Automação e Tecnólogo em Automação.</p>
+        <p>Em 2022 criou a Tedra para fazer o mesmo trabalho onde ele rende mais: na planta, com os instrumentos e processos que a equipe opera todos os dias.</p>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/profmoacirfreitas" rel="noopener">LinkedIn</a>
+          <a href="http://lattes.cnpq.br/6262646604982054" rel="noopener">Currículo Lattes</a>
+        </div>
       </div>
     </div>
-    <div class="fig" aria-label="Ilustração de um manômetro ligado a uma malha de controle">
-      <svg viewBox="0 0 400 330" role="img" aria-hidden="true">
-        <defs>
-          <radialGradient id="face" cx="45%" cy="40%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d5d7d4"/></radialGradient>
-          <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#90d7b8"/><stop offset="1" stop-color="#2c5a52"/></linearGradient>
-        </defs>
-        <ellipse cx="200" cy="316" rx="150" ry="10" fill="#000" opacity=".25"/>
-        <!-- malha de controle -->
-        <g fill="none" stroke="#90d7b8" stroke-width="2" stroke-dasharray="6 5" opacity=".9">
-          <path d="M40 60 H120"/><path d="M280 60 H360 V250"/><path d="M40 60 V250 H110"/>
-        </g>
-        <g font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle">
-          <circle cx="40" cy="60" r="22" fill="#110f1d" stroke="#90d7b8" stroke-width="2"/><text x="40" y="65" fill="#fff">PT</text>
-          <circle cx="360" cy="60" r="22" fill="#110f1d" stroke="#90d7b8" stroke-width="2"/><text x="360" y="65" fill="#fff">TIC</text>
-          <path d="M340 250 l20 -14 v28 z M380 250 l-20 -14 v28 z" fill="#fff"/>
-          <text x="360" y="292" fill="#d5d7d4" font-size="12">válvula</text>
-        </g>
-        <!-- manômetro -->
-        <circle cx="200" cy="190" r="128" fill="url(#rim)"/>
-        <circle cx="200" cy="190" r="114" fill="url(#face)"/>
-        <path d="M 293.3 255.3 A 114 114 0 0 0 312.3 170.2" fill="none" stroke="#1f6b55" stroke-width="10"/>
-        <g id="ticks" stroke="#172732" stroke-linecap="round"></g>
-        <g id="nums" font-family="Roboto Slab,serif" font-size="14" font-weight="700" fill="#172732" text-anchor="middle"></g>
-        <text x="200" y="250" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#4a565c">bar</text>
-        <g id="needle"><path d="M200 190 L200 96" stroke="#110f1d" stroke-width="5" stroke-linecap="round" transform="rotate(30 200 190)"/></g>
-        <circle cx="200" cy="190" r="11" fill="#172732"/><circle cx="196" cy="186" r="3" fill="#fff" opacity=".6"/>
-              </svg>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="stats">
-      <div><b>36 anos</b><span>de docência no SENAI Campinas</span></div>
-      <div><b>+4.000</b><span>profissionais formados</span></div>
-      <div><b>Desde 2022</b><span>em treinamentos e consultoria nas empresas</span></div>
-      <div><b>4 setores</b><span>industriais já atendidos</span></div>
+
+    <div class="regua">
+      <h3>Carreira, de 1981 até hoje</h3>
+      <ol>
+        <li style="--a:1981;--b:1985"><span class="t"><time>1981–1985</time>Técnico de instrumentação, Serrana S/A de Mineração</span><span class="barra"></span></li>
+        <li style="--a:1985;--b:2021"><span class="t"><time>1985–2021</time>Professor e coordenador do Curso Técnico de Instrumentação, SENAI Zerbini, Campinas</span><span class="barra"></span></li>
+        <li style="--a:2006;--b:2019"><span class="t"><time>2006–2019</time>Professor de Instrumentação no ensino superior, Policamp e ESAMC</span><span class="barra"></span></li>
+        <li class="ponto" style="--a:2008;--b:2008"><span class="t"><time>2008</time>Avaliador do Prêmio Banas de Metrologia (NBR ISO 17025)</span><span class="barra"></span></li>
+        <li class="tedra fim" style="--a:2022;--b:2026"><span class="t"><time>Desde 2022</time>Professor e consultor, Tedra</span><span class="barra"></span></li>
+      </ol>
+      <div class="eixo" id="eixo" aria-hidden="true"></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="sobre">
-  <div class="wrap two">
-    <div class="photo"><span class="todo">Foto do professor Moacir</span></div>
+<section class="band" id="treinamentos">
+  <div class="wrap treino">
+    <div class="cab">
+      <h2>Treinamentos</h2>
+      <p class="lead">Cada programa é montado para a sua planta e dado na própria empresa, com teoria ligada aos instrumentos que a equipe usa.</p>
+      <ol class="passos">
+        <li><span><b>Conversa inicial</b>Entendemos a equipe, os processos e onde estão as dificuldades.</span></li>
+        <li><span><b>Programa sob medida</b>Conteúdo, carga horária e exemplos escolhidos para a sua realidade.</span></li>
+        <li><span><b>Aulas na sua planta</b>Teoria e prática com os instrumentos da própria empresa.</span></li>
+      </ol>
+    </div>
     <div>
-      <h2>O professor Moacir</h2>
-      <p class="lead">A Tedra nasceu em 2022 para transformar quatro décadas de chão de fábrica e de sala de aula em formação prática para equipes industriais.</p>
-      <p>O professor Moacir começou como técnico de instrumentação na indústria e, por 36 anos, foi professor e coordenador do Curso Técnico de Instrumentação do SENAI Campinas, contribuindo para formar mais de 4.000 profissionais que hoje atuam em indústrias de todo o país.</p>
-      <p>Também lecionou Instrumentação no ensino superior, nos cursos de Engenharia de Controle e Automação e Tecnólogo em Automação. Desde 2022 dedica-se a treinamentos e consultoria diretamente nas empresas.</p>
-      <ul class="tl">
-        <li><time>1981 – 1985</time>Técnico de Instrumentação, Serrana S/A de Mineração</li>
-        <li><time>1985 – 2021</time>Professor e coordenador do Curso Técnico de Instrumentação, SENAI Zerbini, Campinas</li>
-        <li><time>2006 – 2019</time>Professor de Instrumentação em Engenharia de Controle e Automação e Tecnólogo em Automação (Faculdade Policamp, 2006 a 2014; Faculdade ESAMC, 2014 a 2019)</li>
-        <li><time>2008</time>Avaliador do Prêmio Banas de Metrologia, requisitos da norma NBR ISO 17025</li>
-        <li><time>Desde 2022</time>Professor e consultor em Instrumentação, Tedra</li>
-      </ul>
-      <div class="links">
-        <a href="https://www.linkedin.com/in/profmoacirfreitas" rel="noopener">LinkedIn</a>
-        <a href="http://lattes.cnpq.br/6262646604982054" rel="noopener">Currículo Lattes</a>
-      </div>
+      <ul class="lista" id="cursos"></ul>
+      <p class="nota"><span class="todo">Para cada curso: carga horária, público, pré-requisitos e conteúdo programático</span></p>
     </div>
   </div>
 </section>
 
-<section class="band soft" id="treinamentos">
+<section class="band escura" id="consultoria">
   <div class="wrap">
-    <h2>Treinamentos</h2>
-    <p class="lead">Programas planejados com a sua equipe e ministrados na própria planta, com teoria aplicada aos instrumentos e processos que ela opera todos os dias.</p>
-    <div class="grid" id="cursos"></div>
-    <p style="margin-top:20px"><span class="todo">Para cada curso: carga horária, público, pré-requisitos e conteúdo programático</span></p>
-  </div>
-</section>
-
-<section class="band dark" id="consultoria">
-  <div class="wrap">
-    <h2>Consultoria técnica</h2>
-    <p class="lead">Apoio para que as medições da sua planta sejam confiáveis, rastreáveis e bem documentadas.</p>
-    <div class="grid" id="consult"></div>
-  </div>
-</section>
-
-<section class="band" id="setores">
-  <div class="wrap">
-    <h2>Setores atendidos</h2>
-    <p class="lead">Treinamentos já desenvolvidos em indústrias de quatro segmentos, cada um com seus processos e desafios de medição.</p>
-    <div class="sect">
-      <div><b>Açúcar e álcool</b><span>Usinas sucroenergéticas</span></div>
-      <div><b>Papel e celulose</b><span>Medição e controle em processos contínuos</span></div>
-      <div><b>Química</b><span>Instrumentação de processos químicos</span></div>
-      <div><b>Alimentos e bebidas</b><span>Medição de temperatura e controle de processo</span></div>
+    <div class="consult-top">
+      <h2>Consultoria técnica</h2>
+      <p class="lead">Para que as medições da sua planta sejam confiáveis, rastreáveis e bem documentadas.</p>
     </div>
+    <ul class="lista" id="consult"></ul>
   </div>
 </section>
 
-<section class="band soft" id="referencias">
+<section class="band nevoa" id="atuacao">
   <div class="wrap">
-    <h2>Referências</h2>
-    <p class="lead">Empresas que já contaram com o trabalho do professor Moacir.</p>
-    <p><span class="todo">Confirmar autorização de cada empresa para citar o nome no site</span></p>
-    <ul class="refs" id="refs"></ul>
+    <h2>Onde já atuamos</h2>
+    <p class="lead" style="margin-top:16px">Indústrias de quatro setores, cada uma com seus processos e desafios de medição.</p>
+    <ul class="setores">
+      <li>Açúcar e álcool</li><li>Papel e celulose</li><li>Química</li><li>Alimentos e bebidas</li>
+    </ul>
+    <table class="refs">
+      <caption>Empresas atendidas <span class="todo">Confirmar autorização de cada empresa para citar o nome</span></caption>
+      <thead><tr><th scope="col">Empresa</th><th scope="col">Trabalho</th><th scope="col">Período</th></tr></thead>
+      <tbody id="refs"></tbody>
+    </table>
   </div>
 </section>
 
 <section class="band" id="contato">
-  <div class="wrap contact">
+  <div class="wrap contato">
     <div>
       <h2>Vamos planejar o treinamento da sua equipe</h2>
-      <p class="lead">Conte qual é o setor, o tamanho da equipe e o tema de interesse. Retornamos com uma proposta sob medida.</p>
-      <dl class="info">
-        <dt>Telefone / WhatsApp</dt><dd><a href="tel:+5519991373264">(19) 99137-3264</a></dd>
-        <dt>E-mail</dt><dd><a href="mailto:mocafrei@gmail.com">mocafrei@gmail.com</a></dd>
-        <dt>Localização</dt><dd>Campinas – SP, com atendimento na sua empresa</dd>
+      <p class="lead">Conte o setor, o tamanho da equipe e o tema. Retornamos com uma proposta feita para a sua planta.</p>
+      <dl class="canais">
+        <div><dt>Telefone e WhatsApp</dt><dd><a href="tel:+5519991373264">(19) 99137-3264</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:mocafrei@gmail.com">mocafrei@gmail.com</a></dd></div>
+        <div><dt>Atendimento</dt><dd>Campinas – SP e na sua empresa</dd></div>
       </dl>
-      <p style="margin-top:16px"><span class="todo">Confirmar telefone e e-mail (vieram da apresentação PMTC) ou trocar por e-mail com domínio próprio</span></p>
+      <a class="btn zap" href="https://wa.me/5519991373264?text=Ol%C3%A1%2C%20gostaria%20de%20uma%20proposta%20de%20treinamento." rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>
+        Conversar no WhatsApp
+      </a>
+      <p style="margin-top:20px"><span class="todo">Confirmar telefone e e-mail ou trocar por e-mail com domínio próprio</span></p>
     </div>
     <form id="f" novalidate>
       <label for="nome">Nome<input id="nome" name="nome" autocomplete="name" required></label>
       <label for="empresa">Empresa<input id="empresa" name="empresa" autocomplete="organization"></label>
       <label for="email">E-mail<input id="email" name="email" type="email" autocomplete="email" required></label>
       <label for="interesse">Interesse<select id="interesse" name="interesse"><option>Treinamento</option><option>Consultoria</option><option>Outro assunto</option></select></label>
-      <label for="msg">Mensagem<textarea id="msg" name="msg"></textarea></label>
-      <button class="btn" type="submit">Enviar</button>
+      <label for="msg">Mensagem<textarea id="msg" name="msg" placeholder="Setor, tamanho da equipe e tema de interesse"></textarea></label>
+      <button class="btn" type="submit">Enviar mensagem</button>
       <div id="ok" role="status"></div>
     </form>
   </div>
@@ -269,69 +326,67 @@ footer img{height:44px;width:auto;display:block;margin-bottom:12px}
 
 <footer>
   <div class="wrap">
-    <div><img src="logo-branco.svg" alt="Tedra Treinamentos &amp; Consultoria" width="235" height="44">Treinamentos e consultoria em Instrumentação Industrial e Calibração de Sistemas de Medição.<br>Campinas – SP</div>
-    <div><span class="todo">Razão social e CNPJ da Tedra</span><br>© <span id="y"></span> Tedra. Todos os direitos reservados.</div>
+    <div>
+      <img src="logo-branco.svg" alt="Tedra Treinamentos &amp; Consultoria" width="214" height="40">
+      <p>Treinamentos e consultoria em Instrumentação Industrial<br>e Calibração de Sistemas de Medição. Campinas – SP.</p>
+    </div>
+    <div>
+      <p><span class="todo">Razão social e CNPJ da Tedra</span></p>
+      <p>© <span id="y"></span> Tedra</p>
+    </div>
   </div>
 </footer>
 
 <script>
 {
-const ic={
- gauge:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="26" r="18"/><path d="M24 26l9-9"/><path d="M10 26h3M35 26h3M24 12v3"/></svg>',
- cal:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 38h36"/><path d="M10 38V22M18 38V14M26 38V26M34 38V10"/><circle cx="34" cy="10" r="3"/></svg>',
- flask:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M18 6h12M20 6v14L9 40h30L28 20V6"/><path d="M14 31h20"/></svg>',
- valve:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M6 20l18 10L6 40zM42 20L24 30l18 10z"/><path d="M24 30V14M16 10h16"/></svg>',
- loop:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 24a16 16 0 0 1 28-10"/><path d="M40 24a16 16 0 0 1-28 10"/><path d="M36 6v8h-8M12 42v-8h8"/></svg>',
- temp:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 28V8a4 4 0 0 1 8 0v20a9 9 0 1 1-8 0z"/><path d="M24 18v16"/></svg>',
- doc:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M12 4h17l9 9v31H12z"/><path d="M18 22h14M18 30h14M18 38h8"/></svg>',
- shield:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="M17 24l5 5 9-10"/></svg>',
- gear:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="7"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/></svg>'
-};
 const cursos=[
- ['gauge','Instrumentação aplicada','Princípios de medição de pressão, nível, vazão e temperatura aplicados aos instrumentos da planta.'],
- ['cal','Calibração de sistemas de medição','Métodos de calibração, padrões, rastreabilidade e análise de resultados.'],
- ['flask','Instrumentação analítica','Analisadores de processo e suas particularidades de operação e manutenção.'],
- ['valve','Válvulas de controle','Funcionamento, características, posicionadores e cuidados de especificação.'],
- ['loop','Controle de processos','Malhas de controle, estratégias e ajuste aplicados à realidade industrial.'],
- ['temp','Medição de temperatura','Termopares, termorresistências, transmissores e calibração de sistemas de temperatura.']
+ ['Instrumentação aplicada','Princípios de medição de pressão, nível, vazão e temperatura aplicados aos instrumentos da planta.'],
+ ['Calibração de sistemas de medição','Métodos de calibração, padrões, rastreabilidade e análise de resultados.'],
+ ['Instrumentação analítica','Analisadores de processo e o que muda na operação e na manutenção deles.'],
+ ['Válvulas de controle','Funcionamento, características, posicionadores e cuidados na especificação.'],
+ ['Controle de processos','Malhas de controle, estratégias e sintonia aplicadas à realidade industrial.'],
+ ['Medição de temperatura','Termopares, termorresistências, transmissores e calibração de sistemas de temperatura.']
 ];
 const consult=[
- ['shield','Confiabilidade metrológica','Avaliação de como a sua planta garante a confiabilidade das medições.'],
- ['doc','Procedimentos de calibração','Elaboração e revisão de procedimentos de calibração dos instrumentos.'],
- ['gear','Gestão de sistemas de calibração','Organização do sistema de calibração e apoio ao sistema de gestão da qualidade.'],
- ['cal','Avaliação de sistemas de medição','Análise de adequação e desempenho dos sistemas de medição.'],
- ['doc','Especificações técnicas','Apoio na especificação de instrumentos e sistemas de medição e controle.']
+ ['Confiabilidade metrológica','Avaliação de como a sua planta garante que as medições são confiáveis.'],
+ ['Procedimentos de calibração','Elaboração e revisão dos procedimentos de calibração dos instrumentos.'],
+ ['Gestão de sistemas de calibração','Organização do sistema de calibração e apoio ao sistema de gestão da qualidade.'],
+ ['Avaliação de sistemas de medição','Análise de adequação e desempenho dos sistemas de medição.'],
+ ['Especificações técnicas','Apoio na especificação de instrumentos e sistemas de medição e controle.']
 ];
 const refs=[
- ['Usina da Pedra – Serrana, SP','Planejamento e desenvolvimento de treinamentos em Instrumentação, 2022 e 2023'],
- ['Usina Buriti – Buritizal, SP','Planejamento e desenvolvimento de treinamentos em Instrumentação, 2023 e 2024'],
- ['Usina São João – Araras, SP','Planejamento e desenvolvimento de treinamentos em Instrumentação, 2023 a 2025'],
- ['Croda do Brasil','Planejamento e desenvolvimento de treinamentos em Instrumentação, 2023'],
- ['JDE Coffee – Jundiaí, SP','Treinamento em sistemas de medição de temperatura, 2023 e 2024'],
- ['Eccus Engenharia Clínica – Pouso Alegre, MG','Treinamento em confiabilidade metrológica, 2023'],
- ['ABCM Eletrônica e Instrumentação – Piracicaba, SP','Assessoria na melhoria do sistema de gestão da qualidade e revisão de procedimentos de calibração de transmissores de consistência, desde 2022']
+ ['Usina da Pedra','Serrana – SP','Planejamento e desenvolvimento de treinamentos em instrumentação','2022–2023'],
+ ['Usina Buriti','Buritizal – SP','Planejamento e desenvolvimento de treinamentos em instrumentação','2023–2024'],
+ ['Usina São João','Araras – SP','Planejamento e desenvolvimento de treinamentos em instrumentação','2023–2025'],
+ ['Croda do Brasil','','Planejamento e desenvolvimento de treinamentos em instrumentação','2023'],
+ ['JDE Coffee','Jundiaí – SP','Treinamento em sistemas de medição de temperatura','2023–2024'],
+ ['Eccus Engenharia Clínica','Pouso Alegre – MG','Treinamento em confiabilidade metrológica','2023'],
+ ['ABCM Eletrônica e Instrumentação','Piracicaba – SP','Melhoria do sistema de gestão da qualidade e revisão dos procedimentos de calibração de transmissores de consistência','Desde 2022']
 ];
-const card=([i,t,d])=>`<article class="card">${ic[i]}<h3>${t}</h3><p>${d}</p></article>`;
-document.getElementById('cursos').innerHTML=cursos.map(card).join('');
-document.getElementById('consult').innerHTML=consult.map(card).join('');
-document.getElementById('refs').innerHTML=refs.map(([n,d])=>`<li><b>${n}</b><span>${d}</span></li>`).join('');
+const item=([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`;
+document.getElementById('cursos').innerHTML=cursos.map(item).join('');
+document.getElementById('consult').innerHTML=consult.map(item).join('');
+document.getElementById('refs').innerHTML=refs.map(([n,l,d,p])=>`<tr><td>${n}${l?`<small>${l}</small>`:''}</td><td>${d}</td><td>${p}</td></tr>`).join('');
 document.getElementById('y').textContent=new Date().getFullYear();
 
-// escala do manômetro: 0 a 10 bar em 270 graus
-const T=document.getElementById('ticks'),N=document.getElementById('nums');let t='',n='';
-for(let k=0;k<=50;k++){const a=(-225+k*5.4)*Math.PI/180,big=k%5==0,r1=104,r2=big?88:96;
- t+=`<line x1="${200+r1*Math.cos(a)}" y1="${190+r1*Math.sin(a)}" x2="${200+r2*Math.cos(a)}" y2="${190+r2*Math.sin(a)}" stroke-width="${big?3:1.5}"/>`;
- if(big){n+=`<text x="${200+74*Math.cos(a)}" y="${195+74*Math.sin(a)}">${k/5}</text>`}}
-T.innerHTML=t;N.innerHTML=n;
+// eixo da régua: 1981 a 2026
+const ei=document.getElementById('eixo');
+ei.innerHTML=[1985,1990,1995,2000,2005,2010,2015,2020,2025].map(a=>`<span style="left:${(a-1981)/45*100}%">${a}</span>`).join('');
+
+// escala do mostrador: arco externo direito, de -90° a +90°
+let s='';
+for(let k=0;k<=36;k++){const g=(-90+k*5)*Math.PI/180,big=k%6==0,r1=268,r2=big?292:280;
+ s+=`<line x1="${(r1*Math.cos(g)).toFixed(1)}" y1="${(r1*Math.sin(g)).toFixed(1)}" x2="${(r2*Math.cos(g)).toFixed(1)}" y2="${(r2*Math.sin(g)).toFixed(1)}" stroke-width="${big?4:2}" opacity="${big?.9:.5}"/>`}
+document.getElementById('escala').innerHTML=s;
 
 const nav=document.getElementById('nav'),mb=document.getElementById('menu-btn');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 nav.querySelectorAll('ul a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
 
 const f=document.getElementById('f'),ok=document.getElementById('ok');
-f.addEventListener('submit',e=>{e.preventDefault();ok.style.display='block';
- if(!f.nome.value.trim()||!f.email.value.includes('@')){ok.textContent='Preencha nome e um e-mail válido.';return}
- ok.textContent='Protótipo: o envio do formulário ainda não está configurado. Nenhuma mensagem foi enviada.';});
+f.addEventListener('submit',e=>{e.preventDefault();
+ if(!f.nome.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){ok.textContent='Preencha o nome e um e-mail válido para enviar.';return}
+ ok.textContent='Protótipo: o envio ainda não está configurado e nenhuma mensagem foi enviada. Use o WhatsApp ou o e-mail ao lado.';});
 }
 </script>
 </body>
