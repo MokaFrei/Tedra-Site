@@ -5,23 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tedra – Instrumentação e Calibração</title>
 <meta name="description" content="Tedra: treinamentos e consultoria em Instrumentação Industrial e Calibração de Sistemas de Medição, com o professor Moacir.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: técnico, sóbrio e confiável, como um bom laudo de calibração; fala com gestor de manutenção.
    IDEA: o painel de instrumentos de uma sala de controle: mostradores, escalas e malhas de controle.
    PICTURE: um manômetro grande em SVG, ponteiro na faixa de trabalho, ligado a uma malha de instrumentos (PT, TIC, válvula).
-   COLOUR and TYPE: azul-instrumento profundo dominante, branco, vermelho de sinal como acento; Archivo para títulos, Inter para texto.
+   COLOUR and TYPE: paleta do manual da Tedra: azul petróleo #172732 dominante, verde menta #90d7b8 como acento, quase preto #110f1d,
+   cinza #d5d7d4 e branco; títulos em slab (Enra Slab no manual; Roboto Slab como substituta web), Inter para texto corrido.
    LAYOUT: faixas de largura total, menu fixo, cartões em grade que viram coluna no celular, rodapé completo. */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0b1220);--soft:light-dark(#eef2f8,#111b2e);--ink:light-dark(#0f1a2c,#e8edf5);
---mut:light-dark(#4a5870,#a8b3c6);--blue:light-dark(#12306b,#1b3f86);--blue2:light-dark(#1f4fb0,#7fa6ff);
---red:#d7262e;--line:light-dark(#d5dce8,#22304a);--card:light-dark(#ffffff,#131e33)}
+--bg:light-dark(#ffffff,#0e161d);--soft:light-dark(#eceeeb,#15222b);--ink:light-dark(#110f1d,#e9eeec);
+--mut:light-dark(#4a565c,#a9b6b5);--blue:#172732;--blue2:light-dark(#1f6b55,#90d7b8);
+--red:#90d7b8;--line:light-dark(#d5d7d4,#25343d);--card:light-dark(#ffffff,#172732)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1,h2,h3{font-family:"Enra Slab","Roboto Slab",Georgia,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
 h1{font-size:clamp(34px,5vw,52px);font-weight:800}
 h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
 h3{font-size:20px;font-weight:700}
@@ -30,33 +32,37 @@ a{color:var(--blue2)}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .soft{background:var(--soft)}
-.dark{background:var(--blue);color:#fff}.dark p{color:#dbe4f5}.dark a{color:#fff}
+.dark{background:var(--blue);color:#fff}.dark p{color:#d5d7d4}.dark a{color:#fff}
 .lead{font-size:18px;color:var(--mut)}
-.dark .lead{color:#dbe4f5}
+.dark .lead{color:#d5d7d4}
 .todo{display:inline-block;background:#fff4c2;color:#5a4300;border:1px dashed #c9a400;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:600}
 /* menu */
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 24px Archivo,sans-serif}
-.logo svg{width:34px;height:34px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 24px "Roboto Slab",serif}
+.logo img{height:40px;width:auto;display:block}
+.logo .dk{display:none}
+:root[data-theme=dark] .logo .lt{display:none}:root[data-theme=dark] .logo .dk{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo .lt{display:none}:root:not([data-theme=light]) .logo .dk{display:block}}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
 .nav ul a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
 .nav ul a:hover,.nav ul a:focus-visible{background:var(--soft)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;background:var(--red);color:#fff!important;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;background:var(--red);color:#110f1d!important;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
 .btn.ghost{background:transparent;border:2px solid currentColor;color:inherit!important}
+.hero .btn.ghost{color:#fff!important}
 .btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
 #menu-btn{display:none}
 /* hero */
 .hero{background:var(--blue);color:#fff;padding:clamp(40px,6vw,80px) max(5vw,16px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero p{color:#dbe4f5;font-size:18px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{color:#d5d7d4;font-size:18px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .fig{position:relative;aspect-ratio:1/0.82}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.18);margin-top:clamp(32px,5vw,56px);border-radius:12px;overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(144,215,184,.35);margin-top:clamp(32px,5vw,56px);border-radius:12px;overflow:hidden}
 .stats div{background:var(--blue);padding:18px 20px}
-.stats b{display:block;font:800 clamp(26px,3vw,36px) Archivo,sans-serif;color:#fff;white-space:nowrap}
-.stats span{font-size:14px;color:#c8d4ec}
+.stats b{display:block;font:800 clamp(24px,2.8vw,34px) "Enra Slab","Roboto Slab",serif;color:#90d7b8;white-space:nowrap}
+.stats span{font-size:14px;color:#d5d7d4}
 /* sobre */
 .two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
 .photo{aspect-ratio:4/5;border-radius:14px;background:repeating-linear-gradient(135deg,var(--soft) 0 14px,var(--card) 14px 28px);border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:20px}
@@ -71,10 +77,10 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 9
 .card svg{width:44px;height:44px;margin-bottom:12px;color:var(--blue2)}
 .card p{color:var(--mut);margin:0 0 10px;font-size:15.5px}
 .dark .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
-.dark .card svg{color:#fff}.dark .card p{color:#dbe4f5}
+.dark .card svg{color:#90d7b8}.dark .card p{color:#d5d7d4}
 .sect{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px}
 .sect div{border-radius:14px;padding:22px;background:var(--card);border:1px solid var(--line)}
-.sect b{font:700 19px Archivo,sans-serif;display:block;margin-bottom:6px}
+.sect b{font:700 19px "Enra Slab","Roboto Slab",serif;display:block;margin-bottom:6px}
 .sect span{color:var(--mut);font-size:15px}
 /* referências */
 .refs{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 32px}
@@ -89,16 +95,17 @@ label{font-weight:600;font-size:14px;display:grid;gap:6px}
 input,textarea,select{font:16px Inter,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
 textarea{min-height:120px;resize:vertical}
 #ok{display:none;padding:12px;border-radius:10px;background:var(--soft);font-size:15px}
-footer{background:#0a1a3d;color:#c8d4ec;padding:40px max(5vw,16px);font-size:14px}
+footer{background:#110f1d;color:#d5d7d4;padding:40px max(5vw,16px);font-size:14px}
 footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
-footer a{color:#fff}
+footer a{color:#90d7b8}
+footer img{height:44px;width:auto;display:block;margin-bottom:12px}
 @media(prefers-reduced-motion:no-preference){#needle{animation:sw 2.6s ease-out both;transform-origin:200px 190px}
 @keyframes sw{from{transform:rotate(-120deg)}to{transform:rotate(0)}}}
 @media(max-width:900px){
-#menu-btn{display:inline-flex;margin-left:auto;background:var(--soft);color:var(--ink);border:0;border-radius:8px;min-height:44px;padding:0 14px;font:600 15px Inter,sans-serif}
+#menu-btn{display:inline-flex;align-items:center;margin-left:auto;background:var(--soft);color:var(--ink);border:0;border-radius:8px;min-height:44px;padding:0 14px;font:600 15px Inter,sans-serif}
 .nav ul{display:none;width:100%;flex-direction:column;margin:0}.nav.open ul{display:flex}
 .nav .btn.top{display:none}
-.hero .wrap,.two,.contact{grid-template-columns:minmax(0,1fr)}
+.hero .top,.two,.contact{grid-template-columns:minmax(0,1fr)}
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .photo{max-width:340px}}
 </style>
@@ -106,9 +113,9 @@ footer a{color:#fff}
 <body>
 <header>
 <nav class="nav" id="nav" aria-label="Principal">
-  <a class="logo" href="#inicio" aria-label="Tedra, início">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 20 L29 11" stroke="#d7262e" stroke-width="3.5" stroke-linecap="round"/><circle cx="20" cy="20" r="3.5" fill="currentColor"/></svg>
-    Tedra
+  <a class="logo" href="#inicio">
+    <img class="lt" src="logo.svg" alt="Tedra Treinamentos &amp; Consultoria" width="171" height="32">
+    <img class="dk" src="logo-branco.svg" alt="" width="171" height="32">
   </a>
   <button id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
   <ul>
@@ -125,7 +132,7 @@ footer a{color:#fff}
 
 <main>
 <section class="hero" id="inicio">
-  <div class="wrap">
+  <div class="wrap top">
     <div>
       <h1>Instrumentação industrial e calibração ensinadas por quem formou mais de 4.000 profissionais</h1>
       <p>A Tedra leva para dentro da sua indústria treinamentos e consultoria em Instrumentação Industrial e Calibração de Sistemas de Medição, com a experiência de 36 anos do professor Moacir como docente do Curso Técnico de Instrumentação do SENAI Campinas.</p>
@@ -137,31 +144,30 @@ footer a{color:#fff}
     <div class="fig" aria-label="Ilustração de um manômetro ligado a uma malha de controle">
       <svg viewBox="0 0 400 330" role="img" aria-hidden="true">
         <defs>
-          <radialGradient id="face" cx="45%" cy="40%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6f2"/></radialGradient>
-          <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d3e4"/><stop offset="1" stop-color="#6c7c98"/></linearGradient>
+          <radialGradient id="face" cx="45%" cy="40%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d5d7d4"/></radialGradient>
+          <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#90d7b8"/><stop offset="1" stop-color="#2c5a52"/></linearGradient>
         </defs>
         <ellipse cx="200" cy="316" rx="150" ry="10" fill="#000" opacity=".25"/>
         <!-- malha de controle -->
-        <g fill="none" stroke="#7fa6ff" stroke-width="2" stroke-dasharray="6 5" opacity=".9">
+        <g fill="none" stroke="#90d7b8" stroke-width="2" stroke-dasharray="6 5" opacity=".9">
           <path d="M40 60 H120"/><path d="M280 60 H360 V250"/><path d="M40 60 V250 H110"/>
         </g>
         <g font-family="Inter,sans-serif" font-size="13" font-weight="600" text-anchor="middle">
-          <circle cx="40" cy="60" r="22" fill="#12306b" stroke="#fff" stroke-width="2"/><text x="40" y="65" fill="#fff">PT</text>
-          <circle cx="360" cy="60" r="22" fill="#12306b" stroke="#fff" stroke-width="2"/><text x="360" y="65" fill="#fff">TIC</text>
+          <circle cx="40" cy="60" r="22" fill="#110f1d" stroke="#90d7b8" stroke-width="2"/><text x="40" y="65" fill="#fff">PT</text>
+          <circle cx="360" cy="60" r="22" fill="#110f1d" stroke="#90d7b8" stroke-width="2"/><text x="360" y="65" fill="#fff">TIC</text>
           <path d="M340 250 l20 -14 v28 z M380 250 l-20 -14 v28 z" fill="#fff"/>
-          <text x="360" y="292" fill="#c8d4ec" font-size="12">válvula</text>
+          <text x="360" y="292" fill="#d5d7d4" font-size="12">válvula</text>
         </g>
         <!-- manômetro -->
         <circle cx="200" cy="190" r="128" fill="url(#rim)"/>
         <circle cx="200" cy="190" r="114" fill="url(#face)"/>
-        <path d="M 293.3 255.3 A 114 114 0 0 0 312.3 170.2" fill="none" stroke="#d7262e" stroke-width="10"/>
-        <g id="ticks" stroke="#12306b" stroke-linecap="round"></g>
-        <g id="nums" font-family="Archivo,sans-serif" font-size="14" font-weight="700" fill="#12306b" text-anchor="middle"></g>
-        <text x="200" y="250" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#4a5870">bar</text>
-        <g id="needle"><path d="M200 190 L200 96" stroke="#d7262e" stroke-width="5" stroke-linecap="round" transform="rotate(30 200 190)"/></g>
-        <circle cx="200" cy="190" r="11" fill="#12306b"/><circle cx="196" cy="186" r="3" fill="#fff" opacity=".6"/>
-        <rect x="186" y="318" width="28" height="0" fill="#6c7c98"/>
-      </svg>
+        <path d="M 293.3 255.3 A 114 114 0 0 0 312.3 170.2" fill="none" stroke="#1f6b55" stroke-width="10"/>
+        <g id="ticks" stroke="#172732" stroke-linecap="round"></g>
+        <g id="nums" font-family="Roboto Slab,serif" font-size="14" font-weight="700" fill="#172732" text-anchor="middle"></g>
+        <text x="200" y="250" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#4a565c">bar</text>
+        <g id="needle"><path d="M200 190 L200 96" stroke="#110f1d" stroke-width="5" stroke-linecap="round" transform="rotate(30 200 190)"/></g>
+        <circle cx="200" cy="190" r="11" fill="#172732"/><circle cx="196" cy="186" r="3" fill="#fff" opacity=".6"/>
+              </svg>
     </div>
   </div>
   <div class="wrap">
@@ -263,7 +269,7 @@ footer a{color:#fff}
 
 <footer>
   <div class="wrap">
-    <div><b style="color:#fff;font:800 20px Archivo,sans-serif">Tedra</b><br>Treinamentos e consultoria em Instrumentação Industrial e Calibração de Sistemas de Medição.<br>Campinas – SP</div>
+    <div><img src="logo-branco.svg" alt="Tedra Treinamentos &amp; Consultoria" width="235" height="44">Treinamentos e consultoria em Instrumentação Industrial e Calibração de Sistemas de Medição.<br>Campinas – SP</div>
     <div><span class="todo">Razão social e CNPJ da Tedra</span><br>© <span id="y"></span> Tedra. Todos os direitos reservados.</div>
   </div>
 </footer>
